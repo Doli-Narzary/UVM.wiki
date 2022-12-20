@@ -2,6 +2,7 @@
 Table of contents:  
 EDA playground  
 Introduction
+UVM Testbench hierarchy
 
 ## EDA playground
 What is EDA playground ?  
@@ -17,13 +18,35 @@ How to use EDA playground ?
 
 ## Introduction 
 What is UVM ?  
-> Universal Verification Methodology, specifies methodology for creating verification of testbenches. 
+> Universal Verification Methodology, specifies methodology for creating verification of testbenches.  
 
 Why use UVM ?  
 > Drivers, scoreboard, monitor and stimulus generator are the key components to a testbench, UVM provides base class for these components from which you can build more complex classes to build the testbench environment.
 
 > There are three main types of UVM base classes :
-> * UVM_object
-> * UVM_transaction (derived from UVM object)
-> * UVM_component (derived from UVM object)
+> * #### UVM_object
+> operational methods, instance identification fields and random seeding are defined in it.  
+> * #### UVM_transaction (derived from UVM object) 
+> Used in stimulus generation and analysis.  
+> * #### UVM_components (derived from UVM object)  
+> consists of all the components used in verification.  
+
+#### class heirarchy 
+```mermaid
+graph TD;
+    UVM_transaction-->UVM_object;
+    UVM_component-->UVM_object;
+```
+
+| UVM_components | Use |
+|---|---|
+|`UVM_driver`| drives signal to DUT|
+|`UVM_monitor`| displays output of DUT|
+|`UVM_sequencer`| creates sequences for testing|
+|`UVM_agent`| contains UVM_driver, UVM_monitor and UVM_sequencer|
+|`UVM_scoreboard`| compares output and expected output |
+|`UVM_env`| contains all other components|
+|`UVM_subscriber`| subscribes to activities of other components|
+
+ 
 
